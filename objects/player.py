@@ -1,3 +1,7 @@
+'''
+Intent: I'm not 100% but would like to use this as a reference for now. 
+Want to build a (boilerplate) Player or Character class and test it with image-utils and Animation class. 
+'''
 # Imports
 import pygame, sys, random, numpy, cv2, typing, math, pickle, pandas as pd # NOTE: Want to not use pandas to store the pokedex...
 

@@ -1,6 +1,28 @@
+'''
+Examine or manipulate font glyphs. 
+Use Cases:
+- Create a dict of font glyph "metrics" (w,h for each glyph) in order to calculate length and properly place objects 
+in relation.
+- Create a font from a dir of glyphs.
+- 
+'''
 import pygame
 
-global characters_list # NOTE: Is this how globals are set? vice versa
+CHARACTERS_LIST = [
+    # Lowercase letters
+    'a','b','c','d','e','f','g','h','i','j','k','l','m',
+    'n','o','p','q','r','s','t','u','v','w','x','y','z',
+    # Uppercase letters
+    'A','B','C','D','E','F','G','H','I','J','K','L','M',
+    'N','O','P','Q','R','S','T','U','V','W','X','Y','Z',
+    # Digits
+    '0','1','2','3','4','5','6','7','8','9',
+    # Basic special characters (US keyboard)
+    ' ', '!', '"', '#', '$', '%', '&', "'", '(', ')',
+    '*', '+', ',', '-', '.', '/', ':', ';', '<', '=',
+    '>', '?', '@', '[', '\\', ']', '^', '_', '`',
+    '{', '|', '}', '~'
+]
 
 def produce_glyph_dict(pgfont):
     ''''''
@@ -8,7 +30,7 @@ def produce_glyph_dict(pgfont):
     # font = pygame.font.SysFont('Arial', 50) # Use a system font (adjust 'Arial' as needed)
     # Iterate through the character list
     char_dict = {}
-    for char in characters_list:
+    for char in CHARACTERS_LIST:
         # Determine the width and height of the individual character
         width, height = pgfont.size(char)
         char_dict[char] = (width, height) # Set key = tuple with (w, h)
